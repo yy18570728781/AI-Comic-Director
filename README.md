@@ -1,94 +1,52 @@
-# AI 漫剧工作台 | AI 短剧生成 | 小说转视频 | 开源漫剧制作工具
-<div align="center">
+# AI-Comic-Director · AI 漫剧工作台
 
-[![简体中文](https://img.shields.io/badge/简体中文-Click-blue?style=flat-square)](./README.md)
-[![English](https://img.shields.io/badge/English-Click-green?style=flat-square)](./README_EN.md)
+[简体中文](./README.md) · [English](./README_EN.md) · [Gitee](https://gitee.com/yu-you/AI-Comic-Director) · [GitHub](https://github.com/yy18570728781/AI-Comic-Director)
 
-</div>
+**把一段剧本拍成一部漫剧。** 导入剧本，提取角色和场景，编排分镜，先试拍一个动作，再把满意的镜头连成一集。
 
-<div align="center">
+**[在线创作](https://agentdrama.top/series-production)　·　[飞书教程与客户端下载](https://my.feishu.cn/wiki/BNyCwAkHbizOwRkLg5jcFDBnnMb)　·　[从剧本到成片](https://my.feishu.cn/wiki/JciYwt2imiOmiLkbEQGcpDDYnDe)　·　[本地部署](#本地部署)　·　[开源画布](https://github.com/yy18570728781/AI-Comic-Director-Canvas)**
 
-[🇨🇳 Gitee](https://gitee.com/yu-you/AI-Comic-Director) | [🌍 GitHub](https://github.com/yy18570728781/AI-Comic-Director)
-
-</div>
-
----
-> 🎬 **从小说到短剧，一站式 AI 漫剧创作平台** | 支持文本生成、分镜设计、图像生成、视频制作全流程
+[![《遮天三体》第一季 · 叶凡与星河](./images/agent-drama/hero.jpg)](https://agentdrama.top/)
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/paopaoyuy/ai-comic-web)](https://hub.docker.com/r/paopaoyuy/ai-comic-web)
 [![GitHub Stars](https://img.shields.io/github/stars/yy18570728781/AI-Comic-Director)](https://github.com/yy18570728781/AI-Comic-Director)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](./LICENSE)
 
----
+本仓库开放短剧工作台前端和部署文档。想直接拍一镜，可以用 [Agent Drama 在线工作台](https://agentdrama.top/) 或 [桌面端](https://github.com/yy18570728781/Agent-Drama)。下面的样片与操作取自 Agent Drama，功能和模型以你使用的版本为准。
 
+## 作品展映
 
-1. **本地部署使用**（推荐）
-   ```bash
-   git clone https://github.com/yy18570728781/AI-Comic-Director.git
-   cd AI-Comic-Director
-   docker-compose up -d
-   # 访问 http://localhost:3005
-   ```
+点击剧照，在飞书观看对应原片。
 
-**联系我们：**
+| [![石像展开双翼，护住人群](./images/agent-drama/guardian.jpg)](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#DZtTdHswWok38ex8XSPcj72wnVf) | [![母子在气球下合影](./images/agent-drama/return.jpg)](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#Cje6diWmBo9RtTxsy3Hc06tKn4c) | [![新人抱着绿植来到办公室](./images/agent-drama/office.jpg)](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#R3X2dEgdqohQqex7n7AccORdnqh) |
+| :---: | :---: | :---: |
+| [英雄联盟2 · 奇幻特效](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#DZtTdHswWok38ex8XSPcj72wnVf) | [归期 · 亲情短片](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#Cje6diWmBo9RtTxsy3Hc06tKn4c) | [短剧样片 · 职场剧情](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#R3X2dEgdqohQqex7n7AccORdnqh) |
 
-- 📧 邮箱：yy18570728781@163.com
-- 💬 微信：wslyy3399
-- 💬 交流群：见下方二维码
+继续看 [魔幻手机二创](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#T9pEd3wyfoIivixEKMkcHocAntb) · [树脂手作](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#DTVGdKpz1on3tjx0gRYc9stlnVg) · [全部案例](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc#KklmdoOeqobZGSxC153cjPs1nAe)
 
----
+## 跟着样片做一镜
 
-**最新进展：** 请关注 [GitHub Issues](https://github.com/yy18570728781/AI-Comic-Director/issues) 获取实时更新
+《遮天三体》第一季第 14 集里，叶凡赶到和出拳写在相邻两段。制作时把这两个动作合成了 **11 秒** 的连续镜头。
 
----
+| 从剧本安排动作 | 从参考图拖出视频节点 |
+| :--- | :--- |
+| [![叶凡出拳的成片画面](./images/agent-drama/strike.jpg)](https://my.feishu.cn/wiki/JciYwt2imiOmiLkbEQGcpDDYnDe) | [![从图片右侧加号拖到画布空白处](./images/agent-drama/drag.jpg)](https://my.feishu.cn/wiki/RU3RwnESFitdJrkANaPcsbGgnue) |
+| 在「剧本创作 Agent」导入已有剧本。保留一个集标题，核对预览集数，再从「本剧资产库」确认白金长袍、肩甲和道具。打开分镜明细，前 5 秒安排叶凡赶到，后 6 秒接上出拳。 | 在「无限画布」上传参考图，按住图片右侧的「＋」拖到空白处，松开选择「视频」。检查新节点是否带上参考图，再输入动作、选择模型和时长，确认费用后试拍。 |
+| [打开剧本工作台](https://agentdrama.top/series-production) · [看短剧项目实操](https://my.feishu.cn/wiki/JciYwt2imiOmiLkbEQGcpDDYnDe) | [打开无限画布](https://agentdrama.top/smart-canvas) · [看 4 分 10 秒画布教程](https://my.feishu.cn/wiki/RU3RwnESFitdJrkANaPcsbGgnue) |
 
-## 🎯 为什么选择 AI 漫剧工作台？
+## 让 ComfyUI 跑在云端显卡上
 
-### 传统漫剧制作的痛点
+想在画布里用自己的 ComfyUI 服务，可以跟着 [仙宫云部署视频](https://my.feishu.cn/wiki/RU3RwnESFitdJrkANaPcsbGgnue) 连接一台云端实例。
 
-❌ **人工成本高** - 编剧、分镜师、画师、剪辑师，团队成本动辄数万
-❌ **制作周期长** - 一集 3 分钟短剧，传统流程需要 1-2 周
-❌ **技术门槛高** - 需要掌握 Photoshop、Premiere、After Effects 等专业软件
-❌ **素材难获取** - 角色一致性难保证，场景素材需要大量采购
+1. 打开 [仙宫云 AgentDrama 镜像](https://www.xiangongyun.com/image/detail/18380dcd-0062-4ac0-ab83-04835712f34c)，核对镜像作者、显卡和计费方式，确认后启动实例。
+2. 等实例运行，打开 8188 服务，复制 HTTPS 根地址。到 [ComfyUI 连接设置](https://agentdrama.top/desktop-settings?section=comfy) 测试连接，成功后保存。
+3. 回画布提交一条短片，下载结果。确认队列清空后回到 [实例列表](https://www.xiangongyun.com/console/instance) 关机，存储按云平台规则计费。
 
-### AI 漫剧工作台的解决方案
+[画布与 ComfyUI 详细图文](https://my.feishu.cn/wiki/Dqmswo9jDinBLqkFdUtcOaGhnNc) · [无限画布前端源码](https://github.com/yy18570728781/AI-Comic-Director-Canvas) · [桌面端使用说明](https://github.com/yy18570728781/Agent-Drama)
 
-✅ **AI 全流程自动化** - 从小说到视频，AI 自动完成 80% 工作
-✅ **10 分钟出片** - 输入小说大纲，10 分钟生成完整分镜视频
-✅ **零技术门槛** - 网页操作，无需专业软件，小白也能用
-✅ **角色一致性保证** - AI 角色库，确保同一角色在不同镜头中保持一致
-✅ **成本降低 90%** - 无需雇佣团队，按需使用 AI 服务
+## 本地部署
 
----
-
-## 🚀 快速开始
-
-### 💻 在线体验（无需安装）
-
-立即访问在线版，无需下载，随时开始使用：
-
-🌐 **[立即体验 AI 漫剧工作台](https://agentdrama.top/)**
-
-> 💡 推荐直接使用在线版，始终保持最新功能，无需维护
-
----
-
-## 🔗 Agent Drama 桌面端与无限画布
-
-如果你想直接使用桌面端工作台，可以查看 **Agent Drama AIGC**：
-
-- **Agent Drama 产品介绍 / 下载入口**：<https://github.com/yy18570728781/Agent-Drama>
-- **Agent Drama 飞书教程 / 桌面端下载与安装说明**：<https://my.feishu.cn/wiki/BNyCwAkHbizOwRkLg5jcFDBnnMb>
-- **Agent Drama 官网 / 工作台入口**：<https://agentdrama.top>
-- **无限画布模块开源仓库**：<https://github.com/yy18570728781/AI-Comic-Director-Canvas>
-
-Agent Drama 的“无限画布”功能用于把剧本、分镜、角色、场景、图片、视频、音频和生成任务放到同一张画布里，通过节点和连线表达素材引用关系。比如角色图、场景图、首帧、尾帧、音频都可以作为下游图片或视频生成任务的参考，生成结果也会回到画布中继续使用。
-
-简单理解：**AI-Comic-Director** 更偏向开源短剧生产平台和本地部署；**AI-Comic-Director-Canvas** 是无限画布模块；**Agent Drama** 是面向创作者的桌面端和在线工作台入口，整合了无限画布、本地 ComfyUI、本地显卡算力、云端模型、豆包 / Codex / MCP 连接和公开画布案例。
-
----
-
-### 🐳 本地部署（推荐开发者）
+以下命令用于运行开源工作台前端。模型调用和任务调度需要可用的后端服务。
 
 #### 首次部署
 
@@ -357,7 +315,7 @@ docker-compose restart
 
 - 📧 **邮箱** - yy18570728781@163.com
 - 💬 **微信** - yy18570728781
-- 🌐 **在线体验** - [http://paopaomj.yjaippt.top](http://paopaomj.yjaippt.top)
+- 🌐 **在线体验** - [https://agentdrama.top](https://agentdrama.top)
 
 #### **补充说明：**
 
@@ -381,10 +339,10 @@ docker-compose restart
 
 ## 🔗 相关链接
 
-- � [在线体验](http://paopaomj.yjaippt.top/) - 无需安装，立即使用
-- �🏠 [项目主页](https://github.com/yy18570728781/AI-Comic-Director)
+- [在线体验](https://agentdrama.top/) - 无需安装，立即使用
+- [项目主页](https://github.com/yy18570728781/AI-Comic-Director)
 - 📦 [Docker Hub](https://hub.docker.com/r/paopaoyuy/ai-comic-web)
-- 📖 [使用文档](https://github.com/yy18570728781/AI-Comic-Director#readme)
+- 📖 [使用文档](https://my.feishu.cn/wiki/BNyCwAkHbizOwRkLg5jcFDBnnMb)
 - 💬 [问题反馈](https://github.com/yy18570728781/AI-Comic-Director/issues)
 
 ---
@@ -464,7 +422,7 @@ docker-compose restart
 
 **⭐ 如果这个项目对你有帮助，请给个 Star！⭐**
 
-[🌐 在线体验](http://paopaomj.yjaippt.top/) | [📖 查看文档](https://github.com/yy18570728781/AI-Comic-Director#readme) | [💬 问题反馈](https://github.com/yy18570728781/AI-Comic-Director/issues) | [📧 联系我们](mailto:yy18570728781@163.com)
+[🌐 在线体验](https://agentdrama.top/) | [📖 查看文档](https://my.feishu.cn/wiki/BNyCwAkHbizOwRkLg5jcFDBnnMb) | [💬 问题反馈](https://github.com/yy18570728781/AI-Comic-Director/issues) | [📧 联系我们](mailto:yy18570728781@163.com)
 
 </div>
 
